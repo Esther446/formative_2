@@ -18,13 +18,13 @@ const _slides = [
     '🚀',
     'Launch Your Career at ALU',
     'Discover internship opportunities with student-led startups building the future right on campus.',
-    AppColors.primary,
+    AppColors.aluRed,
   ),
   _OnboardSlide(
     '🤝',
     'Connect with Startups',
     'ALU-verified startups post real opportunities in engineering, design, marketing, and more.',
-    Color(0xFFA855F7),
+    AppColors.aluNavy,
   ),
   _OnboardSlide(
     '📈',
@@ -72,19 +72,52 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.topRight,
-              child: TextButton(
-                onPressed: _finish,
-                child: Text(
-                  'Skip',
-                  style: GoogleFonts.plusJakartaSans(
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w500,
+            // ── Mini ALU logo + Skip row ───────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 8, 0),
+              child: Row(
+                children: [
+                  // Mini ALU logo
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: AppColors.aluNavy,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(9),
+                      child: Image.asset(
+                        'assets/images/alu_logo.png',
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 8),
+                  Text(
+                    'InternLink',
+                    style: GoogleFonts.outfit(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.aluNavy,
+                    ),
+                  ),
+                  const Spacer(),
+                  TextButton(
+                    onPressed: _finish,
+                    child: Text(
+                      'Skip',
+                      style: GoogleFonts.outfit(
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
+
+            // ── Slides ────────────────────────────────────────────────────
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
@@ -93,11 +126,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 itemBuilder: (_, i) => _SlidePage(slide: _slides[i]),
               ),
             ),
+
+            // ── Dots + CTA ────────────────────────────────────────────────
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 36),
               child: Column(
                 children: [
-                  // Dots
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(_slides.length, (i) {
@@ -119,6 +153,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   const SizedBox(height: 24),
                   SizedBox(
                     width: double.infinity,
+                    height: 52,
                     child: ElevatedButton(
                       onPressed: _next,
                       style: ElevatedButton.styleFrom(
@@ -152,12 +187,17 @@ class _SlidePage extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          // Circle icon with subtle border
           Container(
             width: 140,
             height: 140,
             decoration: BoxDecoration(
               color: slide.accent.withValues(alpha: 0.1),
               shape: BoxShape.circle,
+              border: Border.all(
+                color: slide.accent.withValues(alpha: 0.2),
+                width: 2,
+              ),
             ),
             child: Center(
               child: Text(
@@ -167,10 +207,20 @@ class _SlidePage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 40),
+          // Red accent line
+          Container(
+            width: 40,
+            height: 3,
+            decoration: BoxDecoration(
+              color: slide.accent,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(height: 16),
           Text(
             slide.title,
             textAlign: TextAlign.center,
-            style: GoogleFonts.plusJakartaSans(
+            style: GoogleFonts.outfit(
               fontSize: 26,
               fontWeight: FontWeight.w800,
               color: AppColors.textPrimary,
@@ -181,7 +231,7 @@ class _SlidePage extends StatelessWidget {
           Text(
             slide.subtitle,
             textAlign: TextAlign.center,
-            style: GoogleFonts.plusJakartaSans(
+            style: GoogleFonts.outfit(
               fontSize: 15,
               color: AppColors.textSecondary,
               height: 1.6,

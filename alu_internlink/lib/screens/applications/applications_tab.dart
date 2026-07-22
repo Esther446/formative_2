@@ -71,13 +71,18 @@ class _ApplicationsTabState extends State<ApplicationsTab> {
     List<ApplicationModel> filtered;
     switch (_filter) {
       case 'Applied':
-        filtered = applications.where((a) => a.status == 'applied' || a.status == 'under_review').toList();
+        filtered = applications
+            .where((a) =>
+                a.status == 'applied' || a.status == 'under_review')
+            .toList();
         break;
       case 'Interview':
-        filtered = applications.where((a) => a.status == 'shortlisted').toList();
+        filtered =
+            applications.where((a) => a.status == 'shortlisted').toList();
         break;
       case 'Accepted':
-        filtered = applications.where((a) => a.status == 'accepted').toList();
+        filtered =
+            applications.where((a) => a.status == 'accepted').toList();
         break;
       default:
         filtered = applications;
@@ -86,50 +91,78 @@ class _ApplicationsTabState extends State<ApplicationsTab> {
     return SafeArea(
       child: Column(
         children: [
-          Padding(
+          // ── ALU-branded header ─────────────────────────────────────────
+          Container(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              border: Border(
+                bottom: BorderSide(color: AppColors.divider),
+              ),
+            ),
             child: Row(
               children: [
-                Text('My Applications',
-                    style: GoogleFonts.plusJakartaSans(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.textPrimary)),
+                // Red accent bar
+                Container(
+                  width: 4,
+                  height: 22,
+                  decoration: BoxDecoration(
+                    color: AppColors.aluRed,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  'My Applications',
+                  style: GoogleFonts.outfit(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
                 const Spacer(),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.1),
+                    color: AppColors.aluNavy.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
                     '${applications.length}',
-                    style: GoogleFonts.plusJakartaSans(
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13),
+                    style: GoogleFonts.outfit(
+                      color: AppColors.aluNavy,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                    ),
                   ),
                 ),
               ],
             ),
           ),
-          // Filter chips
-          SizedBox(
-            height: 40,
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              scrollDirection: Axis.horizontal,
-              itemCount: _filters.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 8),
-              itemBuilder: (_, i) => CategoryChip(
-                label: _filters[i],
-                selected: _filter == _filters[i],
-                onTap: () => setState(() => _filter = _filters[i]),
+
+          // ── Filter chips ───────────────────────────────────────────────
+          Container(
+            color: Colors.white,
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
+            child: SizedBox(
+              height: 36,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: _filters.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                itemBuilder: (_, i) => CategoryChip(
+                  label: _filters[i],
+                  selected: _filter == _filters[i],
+                  onTap: () => setState(() => _filter = _filters[i]),
+                ),
               ),
             ),
           ),
-          const SizedBox(height: 12),
+
           Container(height: 1, color: AppColors.divider),
+
+          // ── Applications list ──────────────────────────────────────────
           Expanded(
             child: filtered.isEmpty
                 ? Center(
@@ -140,31 +173,39 @@ class _ApplicationsTabState extends State<ApplicationsTab> {
                           width: 80,
                           height: 80,
                           decoration: BoxDecoration(
-                            color: AppColors.primary.withValues(alpha: 0.08),
+                            color: AppColors.aluNavy.withValues(alpha: 0.07),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(Icons.assignment_outlined,
-                              size: 40, color: AppColors.primary),
+                              size: 40, color: AppColors.aluNavy),
                         ),
                         const SizedBox(height: 16),
-                        Text('No applications yet',
-                            style: GoogleFonts.plusJakartaSans(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.textPrimary)),
+                        Text(
+                          'No applications yet',
+                          style: GoogleFonts.outfit(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
                         const SizedBox(height: 6),
-                        Text('Browse opportunities and apply!',
-                            style: GoogleFonts.plusJakartaSans(
-                                fontSize: 13,
-                                color: AppColors.textSecondary)),
+                        Text(
+                          'Browse opportunities and apply!',
+                          style: GoogleFonts.outfit(
+                            fontSize: 13,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
                       ],
                     ),
                   )
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
                     itemCount: filtered.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 10),
-                    itemBuilder: (ctx, i) => _AppCard(app: filtered[i]),
+                    separatorBuilder: (_, __) =>
+                        const SizedBox(height: 10),
+                    itemBuilder: (ctx, i) =>
+                        _AppCard(app: filtered[i]),
                   ),
           ),
         ],
@@ -185,6 +226,13 @@ class _AppCard extends StatelessWidget {
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.cardBorder),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.aluNavy.withValues(alpha: 0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,14 +245,21 @@ class _AppCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(app.opportunityTitle,
-                        style: GoogleFonts.plusJakartaSans(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary)),
-                    Text(app.startupName,
-                        style: GoogleFonts.plusJakartaSans(
-                            fontSize: 12, color: AppColors.textSecondary)),
+                    Text(
+                      app.opportunityTitle,
+                      style: GoogleFonts.outfit(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    Text(
+                      app.startupName,
+                      style: GoogleFonts.outfit(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -220,9 +275,13 @@ class _AppCard extends StatelessWidget {
               const Icon(Icons.access_time_rounded,
                   size: 13, color: AppColors.textMuted),
               const SizedBox(width: 4),
-              Text(app.timeAgo,
-                  style: GoogleFonts.plusJakartaSans(
-                      fontSize: 12, color: AppColors.textMuted)),
+              Text(
+                app.timeAgo,
+                style: GoogleFonts.outfit(
+                  fontSize: 12,
+                  color: AppColors.textMuted,
+                ),
+              ),
               const Spacer(),
               StatusBadge(status: app.status),
             ],

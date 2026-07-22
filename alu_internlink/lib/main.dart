@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-// Firebase imports — uncomment once google-services.json is added:
-// import 'package:firebase_core/firebase_core.dart';
-// import 'firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
+
+import 'firebase_options.dart';
 
 import 'core/theme/app_theme.dart';
 import 'providers/auth_provider.dart';
@@ -13,26 +13,23 @@ import 'providers/bookmark_provider.dart';
 import 'providers/startup_provider.dart';
 import 'screens/splash/splash_screen.dart';
 
-// ═══════════════════════════════════════════════════════════════════════════
-//  MAIN — Firebase initialization
-//  ─────────────────────────────────────────────────────────────────────────
-//  TO ENABLE LIVE FIREBASE:
-//  1. Run: flutterfire configure   (installs firebase_options.dart)
-//  2. Download google-services.json → android/app/
-//  3. Uncomment the two Firebase import lines above
-//  4. Uncomment WidgetsFlutterBinding.ensureInitialized() and
-//     await Firebase.initializeApp(...) lines below
-// ═══════════════════════════════════════════════════════════════════════════
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // ── Firebase init (uncomment for live backend) ──────────────────────────
-  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Initialize Firebase
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.dark,
-  ));
+  // ALU brand status bar — light icons on dark navy
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+      systemNavigationBarColor: Colors.white,
+      systemNavigationBarIconBrightness: Brightness.dark,
+    ),
+  );
 
   runApp(const ALUInternLinkApp());
 }

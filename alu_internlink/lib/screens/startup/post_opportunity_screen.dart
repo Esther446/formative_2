@@ -74,7 +74,7 @@ class _PostOpportunityScreenState extends State<PostOpportunityScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text('Post Opportunity',
-            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
+            style: GoogleFonts.outfit(fontWeight: FontWeight.w700)),
       ),
       body: _posted ? _buildSuccess() : _buildForm(startupProvider),
     );
@@ -99,7 +99,7 @@ class _PostOpportunityScreenState extends State<PostOpportunityScreen> {
             ),
             const SizedBox(height: 24),
             Text('Opportunity Posted!',
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.outfit(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
                     color: AppColors.textPrimary)),
@@ -107,7 +107,7 @@ class _PostOpportunityScreenState extends State<PostOpportunityScreen> {
             Text(
               'Your opportunity is now live and students can discover and apply for it.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.plusJakartaSans(
+              style: GoogleFonts.outfit(
                   fontSize: 14,
                   color: AppColors.textSecondary,
                   height: 1.6),
@@ -254,7 +254,7 @@ class _PostOpportunityScreenState extends State<PostOpportunityScreen> {
                           deleteIcon: const Icon(Icons.close_rounded, size: 14),
                           onDeleted: () => setState(() => _skills.remove(s)),
                           backgroundColor: AppColors.primary.withValues(alpha: 0.1),
-                          labelStyle: GoogleFonts.plusJakartaSans(
+                          labelStyle: GoogleFonts.outfit(
                               color: AppColors.primary, fontSize: 12),
                           side: BorderSide(
                               color: AppColors.primary.withValues(alpha: 0.3)),

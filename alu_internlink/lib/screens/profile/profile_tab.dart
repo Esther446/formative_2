@@ -45,7 +45,7 @@ class ProfileTab extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text('Profile',
-                          style: GoogleFonts.plusJakartaSans(
+                          style: GoogleFonts.outfit(
                               fontSize: 20,
                               fontWeight: FontWeight.w800,
                               color: AppColors.textPrimary)),
@@ -78,7 +78,7 @@ class ProfileTab extends StatelessWidget {
                         ),
                         child: Center(
                           child: Text(initial,
-                              style: GoogleFonts.plusJakartaSans(
+                              style: GoogleFonts.outfit(
                                   color: Colors.white,
                                   fontSize: 32,
                                   fontWeight: FontWeight.w700)),
@@ -98,13 +98,13 @@ class ProfileTab extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(name,
-                      style: GoogleFonts.plusJakartaSans(
+                      style: GoogleFonts.outfit(
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
                           color: AppColors.textPrimary)),
                   const SizedBox(height: 4),
                   Text(location,
-                      style: GoogleFonts.plusJakartaSans(
+                      style: GoogleFonts.outfit(
                           fontSize: 13, color: AppColors.textSecondary)),
                   const SizedBox(height: 16),
                   // Stats row
@@ -130,12 +130,12 @@ class ProfileTab extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text('Skills & Interests',
-                          style: GoogleFonts.plusJakartaSans(
+                          style: GoogleFonts.outfit(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
                               color: AppColors.textPrimary)),
                       Text('Edit',
-                          style: GoogleFonts.plusJakartaSans(
+                          style: GoogleFonts.outfit(
                               fontSize: 13,
                               color: AppColors.primary,
                               fontWeight: FontWeight.w600)),
@@ -150,13 +150,13 @@ class ProfileTab extends StatelessWidget {
                   const SizedBox(height: 20),
                   // Bio
                   Text('About',
-                      style: GoogleFonts.plusJakartaSans(
+                      style: GoogleFonts.outfit(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: AppColors.textPrimary)),
                   const SizedBox(height: 8),
                   Text(bio,
-                      style: GoogleFonts.plusJakartaSans(
+                      style: GoogleFonts.outfit(
                           fontSize: 13,
                           color: AppColors.textSecondary,
                           height: 1.6)),
@@ -203,13 +203,13 @@ class _StatBubble extends StatelessWidget {
     return Column(
       children: [
         Text(value,
-            style: GoogleFonts.plusJakartaSans(
+            style: GoogleFonts.outfit(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
                 color: AppColors.textPrimary)),
         const SizedBox(height: 2),
         Text(label,
-            style: GoogleFonts.plusJakartaSans(
+            style: GoogleFonts.outfit(
                 fontSize: 11, color: AppColors.textSecondary)),
       ],
     );
@@ -249,7 +249,7 @@ class _SettingTile extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(
               child: Text(label,
-                  style: GoogleFonts.plusJakartaSans(
+                  style: GoogleFonts.outfit(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: label == 'Logout' ? AppColors.error : AppColors.textPrimary)),

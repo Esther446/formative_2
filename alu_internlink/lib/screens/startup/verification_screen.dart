@@ -44,7 +44,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text('Startup Verification',
-            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
+            style: GoogleFonts.outfit(fontWeight: FontWeight.w700)),
       ),
       body: _submitted
           ? _buildPending()
@@ -73,7 +73,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                                   color: AppColors.warning, size: 22),
                               const SizedBox(width: 10),
                               Text('ALU Verification Required',
-                                  style: GoogleFonts.plusJakartaSans(
+                                  style: GoogleFonts.outfit(
                                       fontWeight: FontWeight.w700,
                                       fontSize: 15,
                                       color: AppColors.textPrimary)),
@@ -82,7 +82,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                           const SizedBox(height: 10),
                           Text(
                             'Only startups recognised by ALU\'s Entrepreneurship team can post internship opportunities. Provide your official startup credentials below.',
-                            style: GoogleFonts.plusJakartaSans(
+                            style: GoogleFonts.outfit(
                                 fontSize: 13,
                                 color: AppColors.textSecondary,
                                 height: 1.5),
@@ -92,14 +92,14 @@ class _VerificationScreenState extends State<VerificationScreen> {
                     ),
                     const SizedBox(height: 24),
                     Text('Step 1: ALU Startup ID',
-                        style: GoogleFonts.plusJakartaSans(
+                        style: GoogleFonts.outfit(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textPrimary)),
                     const SizedBox(height: 6),
                     Text(
                       'Your startup ID is issued by ALU\'s Entrepreneurship Office. It looks like "ALU-STARTUP-2024-XXX".',
-                      style: GoogleFonts.plusJakartaSans(
+                      style: GoogleFonts.outfit(
                           fontSize: 12,
                           color: AppColors.textSecondary,
                           height: 1.5),
@@ -121,7 +121,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                     ),
                     const SizedBox(height: 20),
                     Text('Step 2: Additional Details',
-                        style: GoogleFonts.plusJakartaSans(
+                        style: GoogleFonts.outfit(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textPrimary)),
@@ -193,7 +193,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
             ),
             const SizedBox(height: 24),
             Text('Verification Submitted!',
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.outfit(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
                     color: AppColors.textPrimary)),
@@ -201,7 +201,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
             Text(
               'Your verification request has been submitted. ALU\'s Entrepreneurship team will review it within 1–3 business days.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.plusJakartaSans(
+              style: GoogleFonts.outfit(
                   fontSize: 14,
                   color: AppColors.textSecondary,
                   height: 1.6),
@@ -241,7 +241,7 @@ class _ProcessStep extends StatelessWidget {
             ),
             child: Center(
               child: Text(step,
-                  style: GoogleFonts.plusJakartaSans(
+                  style: GoogleFonts.outfit(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w700,
                       fontSize: 12)),
@@ -253,12 +253,12 @@ class _ProcessStep extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title,
-                    style: GoogleFonts.plusJakartaSans(
+                    style: GoogleFonts.outfit(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                         color: AppColors.textPrimary)),
                 Text(subtitle,
-                    style: GoogleFonts.plusJakartaSans(
+                    style: GoogleFonts.outfit(
                         fontSize: 12, color: AppColors.textSecondary)),
               ],
             ),

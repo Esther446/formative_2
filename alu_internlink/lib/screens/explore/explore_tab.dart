@@ -62,7 +62,7 @@ class _ExploreTabState extends State<ExploreTab> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Explore',
-                    style: GoogleFonts.plusJakartaSans(
+                    style: GoogleFonts.outfit(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textPrimary)),
@@ -108,7 +108,7 @@ class _ExploreTabState extends State<ExploreTab> {
               children: [
                 Text(
                   '${all.length} opportunit${all.length == 1 ? 'y' : 'ies'} found',
-                  style: GoogleFonts.plusJakartaSans(
+                  style: GoogleFonts.outfit(
                     fontSize: 12,
                     color: AppColors.textSecondary,
                   ),
@@ -126,7 +126,7 @@ class _ExploreTabState extends State<ExploreTab> {
                             size: 48, color: AppColors.textMuted),
                         const SizedBox(height: 12),
                         Text('No opportunities found',
-                            style: GoogleFonts.plusJakartaSans(
+                            style: GoogleFonts.outfit(
                                 color: AppColors.textSecondary,
                                 fontWeight: FontWeight.w500)),
                       ],

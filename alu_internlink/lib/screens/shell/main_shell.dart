@@ -9,12 +9,31 @@ import '../profile/profile_tab.dart';
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
+  /// Write to this from anywhere to switch the active bottom-nav tab.
+  static final tabNotifier = ValueNotifier<int>(0);
+
   @override
   State<MainShell> createState() => _MainShellState();
 }
 
 class _MainShellState extends State<MainShell> {
   int _selectedIndex = 0;
+
+  void _setTab(int i) => setState(() => _selectedIndex = i);
+
+  @override
+  void initState() {
+    super.initState();
+    MainShell.tabNotifier.addListener(_onTabChange);
+  }
+
+  void _onTabChange() => _setTab(MainShell.tabNotifier.value);
+
+  @override
+  void dispose() {
+    MainShell.tabNotifier.removeListener(_onTabChange);
+    super.dispose();
+  }
 
   final List<Widget> _pages = const [
     HomeTab(),
@@ -33,7 +52,10 @@ class _MainShellState extends State<MainShell> {
       ),
       bottomNavigationBar: _BottomNav(
         selectedIndex: _selectedIndex,
-        onTap: (i) => setState(() => _selectedIndex = i),
+        onTap: (i) {
+          MainShell.tabNotifier.value = i;
+          _setTab(i);
+        },
       ),
     );
   }
@@ -49,8 +71,10 @@ class _BottomNav extends StatelessWidget {
     final items = [
       const _NavItem(Icons.home_rounded, Icons.home_outlined, 'Home'),
       const _NavItem(Icons.explore_rounded, Icons.explore_outlined, 'Explore'),
-      const _NavItem(Icons.assignment_rounded, Icons.assignment_outlined, 'Applications'),
-      const _NavItem(Icons.person_rounded, Icons.person_outline_rounded, 'Profile'),
+      const _NavItem(
+          Icons.assignment_rounded, Icons.assignment_outlined, 'Applications'),
+      const _NavItem(
+          Icons.person_rounded, Icons.person_outline_rounded, 'Profile'),
     ];
 
     return Container(
@@ -61,7 +85,7 @@ class _BottomNav extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.textPrimary.withValues(alpha: 0.04),
+            color: AppColors.aluNavy.withValues(alpha: 0.06),
             blurRadius: 20,
             offset: const Offset(0, -4),
           ),
@@ -80,10 +104,11 @@ class _BottomNav extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   decoration: active
                       ? BoxDecoration(
-                          color: AppColors.primary.withValues(alpha: 0.08),
+                          color: AppColors.aluRed.withValues(alpha: 0.09),
                           borderRadius: BorderRadius.circular(16),
                         )
                       : null,
@@ -93,15 +118,16 @@ class _BottomNav extends StatelessWidget {
                       Icon(
                         active ? item.activeIcon : item.icon,
                         size: 22,
-                        color: active ? AppColors.primary : AppColors.textMuted,
+                        color: active ? AppColors.aluRed : AppColors.textMuted,
                       ),
                       const SizedBox(height: 3),
                       Text(
                         item.label,
-                        style: GoogleFonts.plusJakartaSans(
+                        style: GoogleFonts.outfit(
                           fontSize: 10,
-                          fontWeight: active ? FontWeight.w700 : FontWeight.w400,
-                          color: active ? AppColors.primary : AppColors.textMuted,
+                          fontWeight:
+                              active ? FontWeight.w700 : FontWeight.w400,
+                          color: active ? AppColors.aluRed : AppColors.textMuted,
                         ),
                       ),
                     ],

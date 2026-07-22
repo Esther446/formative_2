@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "304284982647",
+    "project_id": "alu-internlink-3af33",
+    "storage_bucket": "alu-internlink-3af33.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:304284982647:android:cff1c589acc8140d6dd572",
+        "android_client_info": {
+          "package_name": "com.alu.alu_internlink"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAL70j-2hZIvSqTIw8ZWWmIbGTDOyVnebo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -42,7 +42,7 @@ class OpportunityDetailScreen extends StatelessWidget {
               onPressed: () => Navigator.of(context).pop(),
             ),
             title: Text('Opportunity Details',
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.outfit(
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                     color: AppColors.textPrimary)),
@@ -88,13 +88,13 @@ class OpportunityDetailScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(opportunity.title,
-                              style: GoogleFonts.plusJakartaSans(
+                              style: GoogleFonts.outfit(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.textPrimary)),
                           const SizedBox(height: 3),
                           Text(opportunity.startupName,
-                              style: GoogleFonts.plusJakartaSans(
+                              style: GoogleFonts.outfit(
                                   fontSize: 13,
                                   color: AppColors.primary,
                                   fontWeight: FontWeight.w600)),
@@ -151,20 +151,20 @@ class OpportunityDetailScreen extends StatelessWidget {
                   const SizedBox(height: 24),
                   // About
                   Text('About',
-                      style: GoogleFonts.plusJakartaSans(
+                      style: GoogleFonts.outfit(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                           color: AppColors.textPrimary)),
                   const SizedBox(height: 8),
                   Text(opportunity.description,
-                      style: GoogleFonts.plusJakartaSans(
+                      style: GoogleFonts.outfit(
                           fontSize: 14,
                           color: AppColors.textSecondary,
                           height: 1.7)),
                   const SizedBox(height: 24),
                   // Skills required
                   Text('Skills required',
-                      style: GoogleFonts.plusJakartaSans(
+                      style: GoogleFonts.outfit(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                           color: AppColors.textPrimary)),
@@ -222,7 +222,7 @@ class _MetaRow extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: Text(text,
-              style: GoogleFonts.plusJakartaSans(
+              style: GoogleFonts.outfit(
                   fontSize: 13, color: AppColors.textSecondary)),
         ),
       ],

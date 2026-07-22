@@ -66,7 +66,7 @@ class _StartupSetupScreenState extends State<StartupSetupScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text('Set Up Your Startup',
-            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
+            style: GoogleFonts.outfit(fontWeight: FontWeight.w700)),
         automaticallyImplyLeading: false,
       ),
       body: SingleChildScrollView(
@@ -93,13 +93,13 @@ class _StartupSetupScreenState extends State<StartupSetupScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('Create your startup profile',
-                              style: GoogleFonts.plusJakartaSans(
+                              style: GoogleFonts.outfit(
                                   color: Colors.white,
                                   fontWeight: FontWeight.w700,
                                   fontSize: 14)),
                           Text(
                             'Complete this to start posting opportunities.',
-                            style: GoogleFonts.plusJakartaSans(
+                            style: GoogleFonts.outfit(
                                 color: Colors.white70, fontSize: 12),
                           ),
                         ],
@@ -164,7 +164,7 @@ class _StartupSetupScreenState extends State<StartupSetupScreen> {
                 children: [
                   Expanded(
                     child: Text('Team size: $_teamSize',
-                        style: GoogleFonts.plusJakartaSans(
+                        style: GoogleFonts.outfit(
                             fontSize: 14, color: AppColors.textSecondary)),
                   ),
                   Slider(
@@ -208,7 +208,7 @@ class _StartupSetupScreenState extends State<StartupSetupScreen> {
                     MaterialPageRoute(builder: (_) => const MainShell()),
                   ),
                   child: Text('Skip for now',
-                      style: GoogleFonts.plusJakartaSans(
+                      style: GoogleFonts.outfit(
                           color: AppColors.textSecondary)),
                 ),
               ),

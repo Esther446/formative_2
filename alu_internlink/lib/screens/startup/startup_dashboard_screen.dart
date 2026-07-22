@@ -23,7 +23,7 @@ class StartupDashboardScreen extends StatelessWidget {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(startup?.name ?? 'Dashboard',
-            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700)),
+            style: GoogleFonts.outfit(fontWeight: FontWeight.w700)),
         actions: [
           if (startup != null && !startup.verified)
             TextButton.icon(
@@ -33,7 +33,7 @@ class StartupDashboardScreen extends StatelessWidget {
               icon: const Icon(Icons.verified_outlined,
                   size: 16, color: AppColors.warning),
               label: Text('Get Verified',
-                  style: GoogleFonts.plusJakartaSans(
+                  style: GoogleFonts.outfit(
                       color: AppColors.warning,
                       fontSize: 13,
                       fontWeight: FontWeight.w600)),
@@ -51,7 +51,7 @@ class StartupDashboardScreen extends StatelessWidget {
         backgroundColor: AppColors.primary,
         icon: const Icon(Icons.add_rounded, color: Colors.white),
         label: Text('Post Opportunity',
-            style: GoogleFonts.plusJakartaSans(
+            style: GoogleFonts.outfit(
                 color: Colors.white, fontWeight: FontWeight.w600)),
       ),
       body: SingleChildScrollView(
@@ -78,7 +78,7 @@ class StartupDashboardScreen extends StatelessWidget {
                         startup.verificationStatus == 'pending'
                             ? 'Verification pending — ALU admin will review your startup.'
                             : 'Submit your ALU Startup ID to get verified and post opportunities.',
-                        style: GoogleFonts.plusJakartaSans(
+                        style: GoogleFonts.outfit(
                             fontSize: 12,
                             color: AppColors.textSecondary,
                             height: 1.4),
@@ -106,7 +106,7 @@ class StartupDashboardScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text('Posted Opportunities',
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.outfit(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary)),
@@ -121,7 +121,7 @@ class StartupDashboardScreen extends StatelessWidget {
                           size: 48, color: AppColors.textMuted),
                       const SizedBox(height: 12),
                       Text('No opportunities posted yet',
-                          style: GoogleFonts.plusJakartaSans(
+                          style: GoogleFonts.outfit(
                               color: AppColors.textSecondary,
                               fontWeight: FontWeight.w500)),
                     ],
@@ -159,10 +159,10 @@ class _DashStat extends StatelessWidget {
             Icon(icon, color: color, size: 22),
             const SizedBox(height: 8),
             Text(value,
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.outfit(
                     fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.textPrimary)),
             Text(label,
-                style: GoogleFonts.plusJakartaSans(
+                style: GoogleFonts.outfit(
                     fontSize: 12, color: AppColors.textSecondary)),
           ],
         ),
@@ -192,7 +192,7 @@ class _OppDashCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(opp.title,
-                    style: GoogleFonts.plusJakartaSans(
+                    style: GoogleFonts.outfit(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary)),
@@ -215,7 +215,7 @@ class _OppDashCard extends StatelessWidget {
             ),
             child: Text(
               opp.isActive ? 'Active' : 'Closed',
-              style: GoogleFonts.plusJakartaSans(
+              style: GoogleFonts.outfit(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 color: opp.isActive ? AppColors.success : AppColors.textMuted,

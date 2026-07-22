@@ -20,7 +20,7 @@ class SkillTag extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: GoogleFonts.plusJakartaSans(
+        style: GoogleFonts.outfit(
           fontSize: 11,
           fontWeight: FontWeight.w600,
           color: c,
@@ -45,7 +45,7 @@ class StatusBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: GoogleFonts.plusJakartaSans(
+        style: GoogleFonts.outfit(
           fontSize: 11,
           fontWeight: FontWeight.w700,
           color: color,
@@ -109,7 +109,7 @@ class StartupAvatar extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         initials,
-        style: GoogleFonts.plusJakartaSans(
+        style: GoogleFonts.outfit(
           color: Colors.white,
           fontSize: size * 0.35,
           fontWeight: FontWeight.w700,
@@ -155,7 +155,7 @@ class CategoryChip extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: GoogleFonts.plusJakartaSans(
+          style: GoogleFonts.outfit(
             fontSize: 13,
             fontWeight: FontWeight.w600,
             color: selected ? Colors.white : AppColors.textSecondary,
@@ -206,7 +206,7 @@ class FeaturedOpportunityCard extends StatelessWidget {
                     children: [
                       Text(
                         opportunity.title,
-                        style: GoogleFonts.plusJakartaSans(
+                        style: GoogleFonts.outfit(
                           fontSize: 17,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
@@ -215,7 +215,7 @@ class FeaturedOpportunityCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         opportunity.startupName,
-                        style: GoogleFonts.plusJakartaSans(
+                        style: GoogleFonts.outfit(
                           fontSize: 13,
                           color: Colors.white70,
                         ),
@@ -252,7 +252,7 @@ class FeaturedOpportunityCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(s,
-                    style: GoogleFonts.plusJakartaSans(
+                    style: GoogleFonts.outfit(
                         color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
               )).toList(),
             ),
@@ -265,19 +265,19 @@ class FeaturedOpportunityCard extends StatelessWidget {
                   opportunity.weeklyHours != null
                       ? '${opportunity.weeklyHours} hrs/week'
                       : opportunity.type,
-                  style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 12),
+                  style: GoogleFonts.outfit(color: Colors.white70, fontSize: 12),
                 ),
                 const SizedBox(width: 12),
                 const Icon(Icons.location_on_rounded, color: Colors.white70, size: 13),
                 const SizedBox(width: 4),
                 Text(
                   opportunity.location,
-                  style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 12),
+                  style: GoogleFonts.outfit(color: Colors.white70, fontSize: 12),
                 ),
                 const Spacer(),
                 Text(
                   opportunity.timeAgo,
-                  style: GoogleFonts.plusJakartaSans(color: Colors.white54, fontSize: 11),
+                  style: GoogleFonts.outfit(color: Colors.white54, fontSize: 11),
                 ),
               ],
             ),
@@ -328,7 +328,7 @@ class OpportunityListTile extends StatelessWidget {
                 children: [
                   Text(
                     opportunity.title,
-                    style: GoogleFonts.plusJakartaSans(
+                    style: GoogleFonts.outfit(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
@@ -337,7 +337,7 @@ class OpportunityListTile extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     opportunity.startupName,
-                    style: GoogleFonts.plusJakartaSans(
+                    style: GoogleFonts.outfit(
                       fontSize: 12,
                       color: AppColors.textSecondary,
                     ),
@@ -347,7 +347,7 @@ class OpportunityListTile extends StatelessWidget {
                     children: [
                       Text(
                         opportunity.type,
-                        style: GoogleFonts.plusJakartaSans(
+                        style: GoogleFonts.outfit(
                           fontSize: 12,
                           color: AppColors.textMuted,
                         ),
@@ -364,7 +364,7 @@ class OpportunityListTile extends StatelessWidget {
                       const SizedBox(width: 6),
                       Text(
                         opportunity.location,
-                        style: GoogleFonts.plusJakartaSans(
+                        style: GoogleFonts.outfit(
                           fontSize: 12,
                           color: AppColors.textMuted,
                         ),
@@ -381,7 +381,7 @@ class OpportunityListTile extends StatelessWidget {
                 padding: const EdgeInsets.all(4),
                 child: Icon(
                   isBookmarked ? Icons.bookmark_rounded : Icons.bookmark_outline_rounded,
-                  color: isBookmarked ? AppColors.primary : AppColors.textMuted,
+                  color: isBookmarked ? AppColors.aluRed : AppColors.textMuted,
                   size: 20,
                 ),
               ),
